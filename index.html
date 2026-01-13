@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Creative Portfolio</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+    <!-- Background Layers -->
+    <div class="star-twinkle-layer"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- Unified 3D Scene -->
+        <div class="hero-3d-scene">
+            <!-- Planet -->
+            <div class="planet">
+                <div class="planet-shadow"></div>
+            </div>
+
+            <!-- Content (Text) - Placed in 3D space -->
+            <div class="hero-content">
+                <p class="handwritten" style="font-size: 2rem; transform: rotate(-5deg); margin-bottom: 1rem;">Hello, I am</p>
+                <h1>CREATIVE <br> <span style="color: var(--accent-blue); font-style: italic;">DEVELOPER</span></h1>
+                <p>Exploring the world through Curiosity</p>
+            </div>
+
+            <!-- Orbit System -->
+            <div class="orbit-system">
+                <!-- Orbit Items (Cosmic Objects) -->
+                
+                <!-- 1. Crystal -->
+                <div class="orbit-item" style="--i:1;">
+                    <div class="item-icon">💎</div>
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/first/1.jpg" class="item-photo" alt="Memory 1">
+                </div>
+
+                <!-- 2. Rocket -->
+                <div class="orbit-item" style="--i:2;">
+                    <div class="item-icon">🚀</div>
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/first/2.jpg" class="item-photo" alt="Memory 2">
+                </div>
+
+                <!-- 3. Meteor -->
+                <div class="orbit-item" style="--i:3;">
+                    <div class="item-icon">☄️</div>
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/first/3.jpg" class="item-photo" alt="Memory 3">
+                </div>
+
+                <!-- 4. Satellite -->
+                <div class="orbit-item" style="--i:4;">
+                    <div class="item-icon">🛰️</div>
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/first/4.jpg" class="item-photo" alt="Memory 4">
+                </div>
+
+                <!-- 5. Star -->
+                <div class="orbit-item" style="--i:5;">
+                    <div class="item-icon">⭐</div>
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/first/5.jpg" class="item-photo" alt="Memory 5">
+                </div>
+
+                <!-- 6. UFO -->
+                <div class="orbit-item" style="--i:6;">
+                    <div class="item-icon">🛸</div>
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/first/6.jpg" class="item-photo" alt="Memory 6">
+                </div>
+
+                <!-- 7. Planet -->
+                <div class="orbit-item" style="--i:7;">
+                    <div class="item-icon">🪐</div>
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/first/7.jpg" class="item-photo" alt="Memory 7">
+                </div>
+
+                <!-- 8. Astronaut -->
+                <div class="orbit-item" style="--i:8;">
+                    <div class="item-icon">👨‍🚀</div>
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/first/8.jpg" class="item-photo" alt="Memory 8">
+                </div>
+
+                <!-- 9. Moon -->
+                <div class="orbit-item" style="--i:9;">
+                    <div class="item-icon">🌙</div>
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/first/9.jpg" class="item-photo" alt="Memory 9">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Hero Photo Overlay (For Center Screen Display) -->
+    <div id="hero-photo-overlay" class="hero-overlay-container">
+        <div class="hero-overlay-content">
+            <img id="active-orbit-photo" src="" alt="Active Memory">
+            <div class="hero-overlay-glow"></div>
+        </div>
+    </div>
+
+    <!-- About Me (Fanned Cards Layout) -->
+    <section class="section about" id="about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <p class="handwritten" style="color: var(--accent-pink); font-size: 1.5rem;">About Me</p>
+                <h2>Who Am I?</h2>
+                <p>我是汤举逞，一个对世界充满热情的理想主义者。我喜欢探索新鲜事物，追逐前沿方向，享受深度思考与研究。</p>
+                <p>我生在湖南长沙潇湘大地，现在在湘水余波上海求学。一个对数据毫无兴趣的商业分析学生，未来想深耕一级投资。</p>
+                <p>当我不学习时，你可以在摄影展、咖啡馆或者大自然中找到我。</p>
+            </div>
+            
+            <div class="about-visual card-stack-container">
+                <!-- Fanned Card Stack -->
+                <div class="card-stack">
+                    <div class="card card-1">
+                        <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/self/self1.jpg" alt="Me 1">
+                    </div>
+                    <div class="card card-2">
+                        <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/self/self_2.jpg" alt="Me 2">
+                    </div>
+                    <div class="card card-3">
+                        <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/self/self3.jpg" alt="Me 3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interests (Interactive & Bold) -->
+    <section class="section container" id="interests">
+        <h2 style="text-align: center; margin-bottom: 4rem;">Interests & Passions</h2>
+        <div class="interests-grid-artistic">
+            <!-- AI Tools -->
+            <div class="interest-item" data-type="ai">
+                <div class="icon-wrapper grayscale">
+                    <div class="keyboard-animation">
+                        <div class="key"></div><div class="key"></div><div class="key"></div>
+                    </div>
+                    <span class="static-icon">🤖</span>
+                </div>
+                <h3>AI Tools</h3>
+                <p>探索未来的无限可能</p>
+            </div>
+            
+            <!-- Travel -->
+            <div class="interest-item" data-type="travel">
+                <div class="icon-wrapper grayscale">
+                    <div class="map-animation">
+                        <div class="map-fold left"></div>
+                        <div class="map-fold right"></div>
+                    </div>
+                    <span class="static-icon">✈️</span>
+                </div>
+                <h3>Travel</h3>
+                <p>丈量世界的广度</p>
+            </div>
+
+            <!-- Thinking -->
+            <a href="#thinking-universe" class="interest-item" data-type="thinking" style="text-decoration: none; color: inherit;">
+                <div class="icon-wrapper grayscale">
+                    <div class="bulb-animation">
+                        <div class="bulb-glass"></div>
+                        <div class="bulb-filament"></div>
+                    </div>
+                    <span class="static-icon">💡</span>
+                </div>
+                <h3>Thinking</h3>
+                <p>深度思考与逻辑构建</p>
+            </a>
+            
+            <!-- Research -->
+        </div>
+    </section>
+
+    <!-- My Passions Details -->
+    
+    <!-- AI Journey Section -->
+    <section class="section container" id="ai-journey">
+        <h2 class="section-title artistic-title">My AI Journey</h2>
+        <div class="ai-grid">
+            
+            <!-- Card 1: LLM -->
+            <div class="ai-card" data-category="llm">
+                <div class="ai-card-inner">
+                    <div class="ai-card-front">
+                        <div class="ai-icon">🧠</div>
+                        <h3>Large Language Models</h3>
+                        <p class="ai-subtitle">Thinking Partner & Knowledge Base</p>
+                    </div>
+                    <div class="ai-card-back">
+                        <div class="ai-content-scroll">
+                            <h4>My Digital Brain</h4>
+                            <p>Gemini, Perplexity, Doubao, Yuanbao...</p>
+                            <div class="ai-stats">
+                                <span class="stat-number" style="font-weight: 800; color: var(--accent-gold); font-size: 2.5rem;">15,000+</span>
+                                <span class="stat-label">Conversations in 2025</span>
+                            </div>
+                            <p class="ai-desc">
+                                Used for deep learning, critical thinking, and rapid task execution. It's not just a tool; it's a daily dialogue partner.
+                            </p>
+                            <!-- Grid Gallery for Logos -->
+                            <div class="gallery-grid">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/LLM/GPT.jpg" alt="ChatGPT">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/LLM/Gemini.png" alt="Gemini">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/LLM/perplexity.png" alt="Perplexity">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/LLM/deepseek.webp" alt="Deepseek">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/LLM/豆包.jpg" alt="Doubao">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: IDE Tools -->
+            <div class="ai-card" data-category="ide">
+                <div class="ai-card-inner">
+                    <div class="ai-card-front">
+                        <div class="ai-icon">⚡</div>
+                        <h3>AI-Powered IDEs</h3>
+                        <p class="ai-subtitle">Coding & Creation Engine</p>
+                    </div>
+                    <div class="ai-card-back">
+                        <div class="ai-content-scroll">
+                            <h4>Built with Trae</h4>
+                            <p class="ai-desc">Efficiency meets Creativity. Leveraging intelligent coding assistants to bridge the gap between idea and implementation.</p>
+                            <ul class="ai-list">
+                                <li>📊 Econometrics Regression (Stata/Python)</li>
+                                <li>🕸️ Data Scraping Bots</li>
+                                <li>✨ This Portfolio Website</li>
+                            </ul>
+                            <!-- Dual Large Gallery -->
+                            <div class="gallery-dual">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/IDE/Stata1.png" alt="Stata Analysis 1">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/IDE/Stata2.png" alt="Stata Analysis 2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Video Generation -->
+            <div class="ai-card" data-category="video">
+                <div class="ai-card-inner">
+                    <div class="ai-card-front">
+                        <div class="ai-icon">🎬</div>
+                        <h3>Generative Video</h3>
+                        <p class="ai-subtitle">ComfyUI & Liblib Workflow</p>
+                    </div>
+                    <div class="ai-card-back">
+                        <div class="ai-content-scroll">
+                            <h4>Visual Storytelling</h4>
+                            <p class="ai-desc">
+                                Creating immersive worlds using advanced workflows. From Minimax audio to Zootopia remixes.
+                                <em>Featured: Zootopia Fan Edit</em>
+                            </p>
+                            <!-- Cinematic Split Gallery (2 Items) -->
+                            <div class="gallery-cinematic">
+                                <div class="media-item">
+                                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/video/zootopia%20figure1.png" alt="Zootopia Figure">
+                                </div>
+                                <div class="media-item">
+                                    <video controls muted loop playsinline preload="metadata" poster="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/video/zootopia%20figure1.png">
+                                        <source src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/video/zootopia%20video1.mp4" type="video/mp4">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Travel Map Section (Cosmic Horizon) -->
+    <section class="section container" id="travel-map">
+        
+        <!-- NEW: Explicit Header OUTSIDE the map container -->
+        <div class="travel-section-header-container">
+             <h2 class="section-title artistic-title">World Explorer</h2>
+        </div>
+
+        <!-- Integrated Header & Map Container -->
+        <div class="map-container parallax-container">
+            
+            <!-- Removed Old Parallax Header from here -->
+            
+            <!-- Cosmic Horizon Plane -->
+            <div class="cosmic-horizon-scene">
+                <!-- The Glowing Grid Plane -->
+                <div class="horizon-plane">
+                    <!-- Randomly Scattered Pins on the Grid -->
+                    
+                    <!-- Japan -->
+                    <div class="map-pin cosmic-pin" data-country="Japan" style="top: 30%; left: 80%;">
+                        <div class="pin-beacon"></div>
+                        <div class="pin-pulse"></div>
+                        <span class="pin-label">Japan</span>
+                    </div>
+
+                    <!-- Italy -->
+                    <div class="map-pin cosmic-pin" data-country="Italy" style="top: 45%; left: 45%;">
+                        <div class="pin-beacon"></div>
+                        <div class="pin-pulse"></div>
+                        <span class="pin-label">Italy</span>
+                    </div>
+
+                    <!-- Greece -->
+                    <div class="map-pin cosmic-pin" data-country="Greece" style="top: 50%; left: 50%;">
+                        <div class="pin-beacon"></div>
+                        <div class="pin-pulse"></div>
+                        <span class="pin-label">Greece</span>
+                    </div>
+
+                    <!-- Egypt -->
+                    <div class="map-pin cosmic-pin" data-country="Egypt" style="top: 60%; left: 52%;">
+                        <div class="pin-beacon"></div>
+                        <div class="pin-pulse"></div>
+                        <span class="pin-label">Egypt</span>
+                    </div>
+
+                    <!-- Switzerland -->
+                    <div class="map-pin cosmic-pin" data-country="Switzerland" style="top: 40%; left: 42%;">
+                        <div class="pin-beacon"></div>
+                        <div class="pin-pulse"></div>
+                        <span class="pin-label">Switzerland</span>
+                    </div>
+
+                    <!-- Sweden -->
+                    <div class="map-pin cosmic-pin" data-country="Sweden" style="top: 20%; left: 45%;">
+                        <div class="pin-beacon"></div>
+                        <div class="pin-pulse"></div>
+                        <span class="pin-label">Sweden</span>
+                    </div>
+
+                    <!-- Finland -->
+                    <div class="map-pin cosmic-pin" data-country="Finland" style="top: 18%; left: 50%;">
+                        <div class="pin-beacon"></div>
+                        <div class="pin-pulse"></div>
+                        <span class="pin-label">Finland</span>
+                    </div>
+
+                    <!-- Turkey -->
+                    <div class="map-pin cosmic-pin" data-country="Turkey" style="top: 48%; left: 55%;">
+                        <div class="pin-beacon"></div>
+                        <div class="pin-pulse"></div>
+                        <span class="pin-label">Turkey</span>
+                    </div>
+
+                    <!-- Indonesia -->
+                    <div class="map-pin cosmic-pin" data-country="Indonesia" style="top: 75%; left: 75%;">
+                        <div class="pin-beacon"></div>
+                        <div class="pin-pulse"></div>
+                        <span class="pin-label">Indonesia</span>
+                    </div>
+
+                    <!-- Singapore -->
+                    <div class="map-pin cosmic-pin" data-country="Singapore" style="top: 70%; left: 70%;">
+                        <div class="pin-beacon"></div>
+                        <div class="pin-pulse"></div>
+                        <span class="pin-label">Singapore</span>
+                    </div>
+
+                    <!-- Cambodia -->
+                    <div class="map-pin cosmic-pin" data-country="Cambodia" style="top: 65%; left: 68%;">
+                        <div class="pin-beacon"></div>
+                        <div class="pin-pulse"></div>
+                        <span class="pin-label">Cambodia</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Photo Stack Container (Overlay) -->
+            <div id="travel-photo-display" class="travel-photo-stack">
+                <div class="placeholder-text">Hover over a beacon to recall memory</div>
+                <!-- Photos will be injected here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Thinking / Constellation Map Section -->
+    <section class="section container" id="thinking-universe">
+        <h2 class="section-title artistic-title">My Thinking Universe</h2>
+        <div class="thinking-grid">
+            
+            <!-- 1. Investment & Work (Scorpio - 10 stars) -->
+            <div class="constellation-card" id="constellation-scorpio">
+                <div class="constellation-header">
+                    <h3>Investment & Work</h3>
+                    <span class="constellation-subtitle">The Scorpio Strategy</span>
+                </div>
+                <div class="constellation-canvas-container">
+                    <svg class="constellation-svg" viewBox="0 0 400 400">
+                        <!-- Lines will be injected here -->
+                    </svg>
+                    <!-- Stars will be injected here -->
+                </div>
+                <div class="thinking-tooltip"></div>
+            </div>
+
+            <!-- 2. Interests (Big Dipper - 7 stars) -->
+            <div class="constellation-card" id="constellation-dipper">
+                <div class="constellation-header">
+                    <h3>Interests</h3>
+                    <span class="constellation-subtitle">The Big Dipper Guide</span>
+                </div>
+                <div class="constellation-canvas-container">
+                    <svg class="constellation-svg" viewBox="0 0 400 400">
+                        <!-- Lines will be injected here -->
+                    </svg>
+                    <!-- Stars will be injected here -->
+                </div>
+                <div class="thinking-tooltip"></div>
+            </div>
+
+            <!-- 3. Life Philosophy (Fu Lu Shou - 3 stars) -->
+            <div class="constellation-card" id="constellation-orion">
+                <div class="constellation-header">
+                    <h3>Life Philosophy</h3>
+                    <span class="constellation-subtitle">The Three Stars of Fortune</span>
+                </div>
+                <div class="constellation-canvas-container">
+                    <svg class="constellation-svg" viewBox="0 0 400 400">
+                        <!-- Lines will be injected here -->
+                    </svg>
+                    <!-- Stars will be injected here -->
+                </div>
+                <div class="thinking-tooltip"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section container" id="experience">
+        <h2 class="section-title artistic-title">My Journey</h2>
+        <div class="experience-list">
+            
+            <!-- 1. S-Fund (Current) -->
+            <div class="exp-item">
+                <div class="exp-year">2025.12 - Present</div>
+                <!-- S-Fund Logo Size Override (Smaller) -->
+                <div class="exp-logo-wrapper">
+                    <div class="exp-logo-placeholder">S-Fund</div>
+                </div>
+                <div class="exp-content">
+                    <h3>Top-Tier S-Fund</h3>
+                    <span class="exp-role">Investment Intern</span>
+                    <p>Currently in a phase of immersion and deep learning, focusing on the operational models and investment strategies of Secondary Funds (S-Funds) in the primary market.</p>
+                </div>
+            </div>
+
+            <!-- 2. CICC -->
+            <div class="exp-item">
+                <div class="exp-year">2025.07 - 2025.11</div>
+                <div class="exp-logo-wrapper">
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/work/CICC.png" alt="CICC Logo" class="exp-logo">
+                </div>
+                <div class="exp-content">
+                    <h3>China International Capital Corporation (CICC)</h3>
+                    <span class="exp-role">Equity Research Intern</span>
+                    <p>Conducted extensive in-depth industry research related to AI, covering sectors such as compressors, 3D printing, motorcycles, and PCBs. Delivered comprehensive analysis of upstream and downstream supply chains and competitive landscapes.</p>
+                </div>
+            </div>
+
+            <!-- 3. Huntier (Startup) -->
+            <div class="exp-item">
+                <div class="exp-year">2025.02 - 2025.08</div>
+                <div class="exp-logo-wrapper">
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/work/Huntier.png" alt="Huntier Logo" class="exp-logo">
+                </div>
+                <div class="exp-content">
+                    <h3>Huntier</h3>
+                    <span class="exp-role">Co-Founder</span>
+                    <p>Dedicated to leveraging AI to place talent where it belongs. The business scope covered AI, global expansion (Go-Global), and HR services. Participated in the entire startup journey from zero to one as a co-founder.</p>
+                </div>
+            </div>
+
+            <!-- 4. GTHT Asset Management -->
+            <div class="exp-item">
+                <div class="exp-year">2024.11 - 2025.03</div>
+                <div class="exp-logo-wrapper">
+                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/work/GTHT.png" alt="GTHT Logo" class="exp-logo">
+                </div>
+                <div class="exp-content">
+                    <h3>Guotai Haitong Asset Management</h3>
+                    <span class="exp-role">REITs Intern, Real Estate Investment Dept.</span>
+                    <p>Completed a comprehensive review of the REITs industry. Clarified REITs as a high-quality asset allocation tool with moderate risk-return profiles from a portfolio perspective; highlighted the historical mission of REITs in supply-side structural reform from a cyclical view; and interpreted how REITs transform traditional heavy-asset investment logic by addressing high leverage issues.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Works / Gallery -->
+    <section class="section container" id="works">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Selected Works</h2>
+        <div class="works-gallery">
+            <!-- Using placeholders or other photos provided -->
+            <div class="work-item">
+                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/self/self_2.jpg" alt="Work 1">
+                <div class="work-overlay">
+                    <h3>Project Alpha</h3>
+                    <p>Web Design</p>
+                </div>
+            </div>
+            <div class="work-item">
+                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/self/self3.jpg" alt="Work 2">
+                <div class="work-overlay">
+                    <h3>Photography Collection</h3>
+                    <p>Art Direction</p>
+                </div>
+            </div>
+            <!-- Duplicating for layout demo since we only have 3 photos -->
+            <div class="work-item">
+                <div style="height: 300px; background: var(--accent-blue); display: flex; align-items: center; justify-content: center;">
+                    <h3>Article: Tech & Art</h3>
+                </div>
+            </div>
+             <div class="work-item">
+                <div style="height: 400px; background: var(--accent-mint); display: flex; align-items: center; justify-content: center;">
+                    <h3>Minimalist UI Kit</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer container">
+        <p>&copy; 2026 Jucheng. All rights reserved.</p>
+        <div class="social-links">
+            <a href="mailto:jucheng.tt@foxmail.com" class="social-link">jucheng.tt@foxmail.com</a>
+            <span class="social-link" style="cursor: default;">WeChat: tjc18907482345</span>
+            <a href="#" class="social-link">LinkedIn</a>
+            <a href="#" class="social-link">GitHub</a>
+        </div>
+    </footer>
+
+    <!-- Three.js Library -->
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,1053 @@
+/* 
+  Theme: Creamy/Artistic/Dynamic
+  Fonts: Playfair Display (Headers), DM Sans (Body), Caveat (Accents)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+    /* Color Palette */
+    --bg-cream: #fdfbf7;
+    --text-black: #1a1a1a;
+    --text-grey: #4a4a4a;
+    
+    /* Pastel Accents */
+    --accent-blue: #a2d2ff;
+    --accent-mint: #b9fbc0;
+    --accent-pink: #ffc8dd;
+    --accent-yellow: #fde2e4; /* Light warm tone */
+    --accent-lavender: #cdb4db;
+
+    /* Fonts */
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'DM Sans', sans-serif;
+    --font-hand: 'Caveat', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-black);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Grainy Paper Texture Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+    z-index: 9999;
+    opacity: 0.4;
+}
+
+/* Typography Defaults */
+h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.handwritten {
+    font-family: var(--font-hand);
+    color: var(--text-grey);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+/* Utility Classes */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+}
+
+.section {
+    padding: 6rem 0;
+    position: relative;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 2;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    color: var(--text-grey);
+    margin-bottom: 2rem;
+}
+
+.hero-blobs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    opacity: 0.6;
+    animation: float 10s infinite ease-in-out;
+}
+
+.blob-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent-blue);
+    top: 10%;
+    left: -5%;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-pink);
+    bottom: 10%;
+    right: -10%;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -30px); }
+}
+
+/* --- ABOUT SECTION (Redesigned: Fanned Cards) --- */
+.about {
+    background: white;
+    border-radius: 60px 60px 0 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* Card Stack Container */
+.card-stack-container {
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.card-stack {
+    position: relative;
+    width: 280px;
+    height: 380px;
+    /* Move to right side as requested via grid placement, but visually centered in its cell */
+}
+
+.card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 8px solid white;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform-origin: center bottom;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Stack Initial State: Fanned out slightly */
+.card-1 {
+    transform: rotate(-10deg) translateX(-20px) scale(0.9);
+    z-index: 1;
+}
+
+.card-2 {
+    transform: rotate(0deg) translateY(-10px) scale(0.95);
+    z-index: 2;
+}
+
+.card-3 {
+    transform: rotate(10deg) translateX(20px) scale(1);
+    z-index: 3;
+}
+
+/* Hover Interaction: Reveal/Fan out more or Zoom active */
+.card-stack:hover .card-1 {
+    transform: rotate(-25deg) translateX(-60px) scale(0.9);
+}
+
+.card-stack:hover .card-2 {
+    transform: rotate(0deg) translateY(-30px) scale(0.95);
+}
+
+.card-stack:hover .card-3 {
+    transform: rotate(25deg) translateX(60px) scale(1);
+}
+
+.card:hover {
+    z-index: 10 !important;
+    transform: scale(1.1) rotate(0deg) !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.about-text h2 {
+    font-size: 3.5rem;
+    margin-bottom: 2rem;
+}
+
+.about-text p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    max-width: 500px;
+}
+
+/* --- INTERESTS SECTION (Redesigned: Artistic & Interactive) --- */
+.interests-grid-artistic {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: center;
+}
+
+.interest-item {
+    padding: 3rem 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer; /* Indicate interactivity */
+}
+
+.icon-wrapper {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 2rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f0f0f0;
+    transition: all 0.5s ease;
+}
+
+.static-icon {
+    font-size: 3rem;
+    z-index: 2;
+    transition: opacity 0.3s;
+}
+
+.grayscale {
+    filter: grayscale(100%);
+    opacity: 0.7;
+}
+
+.interest-item:hover .grayscale {
+    filter: grayscale(0%);
+    opacity: 1;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Specific Animations */
+/* AI Tools: Typing Keyboard */
+.interest-item[data-type="ai"]:hover .icon-wrapper {
+    background: var(--accent-blue);
+}
+
+.keyboard-animation {
+    display: none;
+    position: absolute;
+    width: 60px;
+    height: 40px;
+    background: #333;
+    border-radius: 4px;
+    padding: 4px;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+}
+
+.interest-item[data-type="ai"]:hover .static-icon {
+    display: none;
+}
+
+.interest-item[data-type="ai"]:hover .keyboard-animation {
+    display: flex;
+    animation: bounce 0.5s;
+}
+
+.key {
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 2px;
+    animation: type 0.5s infinite alternate;
+}
+
+.key:nth-child(2) { animation-delay: 0.1s; }
+.key:nth-child(3) { animation-delay: 0.2s; }
+
+@keyframes type {
+    from { transform: translateY(0); }
+    to { transform: translateY(2px); background: #ccc; }
+}
+
+/* Travel: Map Unfold */
+.interest-item[data-type="travel"]:hover .icon-wrapper {
+    background: var(--accent-mint);
+}
+
+.map-animation {
+    display: none;
+    width: 60px;
+    height: 50px;
+    background: #fff;
+    border: 2px solid #333;
+    perspective: 200px;
+}
+
+.interest-item[data-type="travel"]:hover .static-icon {
+    display: none;
+}
+
+.interest-item[data-type="travel"]:hover .map-animation {
+    display: flex;
+}
+
+.map-fold {
+    flex: 1;
+    height: 100%;
+    background: #e0e0e0;
+    border-right: 1px solid #ccc;
+    animation: unfold 0.6s ease-out forwards;
+    transform-origin: left;
+}
+
+@keyframes unfold {
+    0% { transform: rotateY(90deg); }
+    100% { transform: rotateY(0deg); }
+}
+
+/* Thinking: Bulb Glow */
+.interest-item[data-type="thinking"]:hover .icon-wrapper {
+    background: var(--accent-yellow);
+}
+
+.interest-item[data-type="thinking"]:hover .static-icon {
+    transform: scale(1.2);
+    text-shadow: 0 0 20px #ffeb3b;
+}
+
+/* --- UNIQUE EXPERIENCE (City Map) --- */
+.city-map-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden; /* For neatness */
+    border-radius: 20px;
+    background: #fdfbf7;
+}
+
+.city-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.city-building {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.city-building:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.city-building:hover rect, 
+.city-building:hover polygon, 
+.city-building:hover circle {
+    stroke: #333;
+    stroke-width: 2px;
+}
+
+.city-tooltip {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    font-family: var(--font-hand);
+    font-size: 1.2rem;
+    color: #333;
+    max-width: 300px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+}
+
+.city-tooltip.active {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+    .interests-grid-artistic { grid-template-columns: 1fr; }
+    .card-stack-container { height: 400px; }
+}
+
+/* --- AI JOURNEY SECTION --- */
+#ai-journey {
+    background: #fdfbf7; 
+    padding-bottom: 8rem; /* Extra space at bottom */
+}
+
+/* Centered Title */
+.section-title-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 4rem;
+}
+
+.artistic-title {
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    text-align: center;
+    position: relative;
+    /* Removed left/transform centering hack, using flex wrapper instead */
+}
+
+.artistic-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent-pink);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.ai-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 1000px; /* Wider for horizontal layout */
+    margin: 0 auto;
+}
+
+/* AI Horizontal Card */
+.ai-card {
+    height: 180px; /* Initial collapsed height */
+    perspective: 1000px;
+    cursor: pointer;
+    transition: height 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* On hover, expand height to show back content */
+.ai-card:hover {
+    height: 500px; /* Expanded height */
+    z-index: 10;
+}
+
+.ai-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+    border-radius: 24px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.ai-card:hover .ai-card-inner {
+    transform: rotateX(180deg); /* Flip vertically for horizontal bars */
+}
+
+.ai-card-front, .ai-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 24px;
+    padding: 2rem;
+    background: white;
+    border: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Left align for horizontal */
+}
+
+/* Front Styling (Horizontal Bar) */
+.ai-card-front {
+    background: white;
+    z-index: 2;
+    flex-direction: row; /* Icon left, text right */
+    gap: 2rem;
+}
+
+.ai-icon {
+    font-size: 4rem;
+    margin-bottom: 0;
+    min-width: 80px;
+    text-align: center;
+}
+
+.ai-card-front h3 {
+    font-size: 2rem;
+    margin: 0;
+    flex-grow: 1;
+    text-align: left;
+}
+
+.ai-subtitle {
+    color: var(--text-grey);
+    font-family: var(--font-hand);
+    font-size: 1.2rem;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* Back Styling (Expanded Content) */
+.ai-card-back {
+    transform: rotateX(180deg);
+    background: #fffdf5; 
+    flex-direction: column;
+    align-items: stretch; /* Stretch to fill width */
+    justify-content: flex-start;
+    overflow: hidden;
+    padding: 2rem; /* More padding */
+}
+
+.ai-content-scroll {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    text-align: left;
+    padding-right: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.ai-card-back h4 {
+    font-size: 2.2rem;
+    color: var(--accent-blue);
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(0,0,0,0.05);
+    padding-bottom: 0.5rem;
+}
+
+.ai-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    color: var(--text-grey);
+}
+
+/* Optimized Gallery Layouts */
+
+/* Card 1: Grid for many logos - Enlarged */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Increased min-width */
+    gap: 10px;
+    margin-top: auto; 
+    height: 200px; /* Force height to fill space */
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 100%; /* Fill the grid cell */
+    object-fit: contain; 
+    background: white;
+    padding: 5px; /* Reduced padding for bigger logos */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+/* Enhanced Hover Zoom for All Galleries */
+.gallery-grid img:hover, 
+.gallery-dual img:hover, 
+.gallery-cinematic img:hover, 
+.gallery-cinematic video:hover {
+    transform: scale(1.3); /* Bigger zoom */
+    z-index: 10;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    position: relative; /* Ensure z-index works */
+}
+
+/* Card 2: Two Large Images (Side by Side) */
+.gallery-dual {
+    display: flex;
+    gap: 20px;
+    margin-top: 1rem;
+    height: 250px; 
+}
+
+.gallery-dual img {
+    flex: 1;
+    width: 50%; 
+    height: 100%;
+    object-fit: cover; 
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    object-position: top center; 
+}
+
+/* Card 3: Video/Image Cinematic Split */
+.gallery-cinematic {
+    display: flex;
+    gap: 20px;
+    margin-top: 1rem;
+    height: 280px; 
+}
+
+.gallery-cinematic .media-item {
+    flex: 1;
+    height: 100%;
+    border-radius: 16px;
+    overflow: visible; /* Allow hover overflow */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 1;
+}
+
+.gallery-cinematic img, .gallery-cinematic video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px; /* Apply radius to image directly */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Override generic ai-gallery if it exists */
+.ai-gallery { display: none; }
+
+/* Organic Shapes for Cards (Optional, adds to 'blob' vibe) */
+.ai-card:nth-child(1) .ai-card-front { border-radius: 24px 24px 60px 24px; }
+.ai-card:nth-child(2) .ai-card-front { border-radius: 60px 24px 24px 24px; }
+.ai-card:nth-child(3) .ai-card-front { border-radius: 24px 60px 24px 60px; }
+
+/* --- TRAVEL MAP SECTION --- */
+/* (Header removed, styles integrated into container) */
+
+.map-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%; /* Expanded to full width */
+    height: 700px; /* Increased height for bigger map */
+    margin: 0 auto;
+    background: #e6f7ff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+/* Artistic Parallax Header */
+.travel-artistic-header {
+    position: absolute;
+    top: 50px;
+    left: 40px;
+    z-index: 5;
+    pointer-events: none; /* Let clicks pass through */
+}
+
+.outline-text {
+    font-family: var(--font-serif);
+    font-size: 6rem;
+    font-weight: 700; /* Match Who Am I weight */
+    line-height: 1.2;
+    color: var(--text-black); /* Solid black to match Who Am I */
+    /* Remove outline effect to match Who Am I style */
+    -webkit-text-stroke: 0; 
+    text-transform: none; /* Who Am I is Title Case, let's keep it standard or Title Case */
+    letter-spacing: -0.02em;
+    opacity: 0.1; /* Keep it subtle as a background element, or make it fully visible? */
+    /* User asked to match Who Am I style. Who Am I is:
+       font-family: var(--font-serif); font-weight: 700; line-height: 1.2; color: var(--text-black);
+       
+       However, this is a parallax background element. If I make it solid black, it will cover the map.
+       The user said "World Explorer text floating... blocking view... wanted it to fade out".
+       
+       If I change the *font style* to match Who Am I, I should keep the large/background nature but update the font properties.
+       
+       "Who Am I" style in style.css:
+       h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 700; line-height: 1.2; }
+       
+       Let's update .outline-text to use these exact properties but keep it as a large parallax header.
+       To avoid it being too heavy, I will keep the outline stroke but ensure the FONT FAMILY and WEIGHT match exactly.
+       Wait, user said "font consistent with Who Am I".
+       
+       Who Am I uses: font-family: 'Playfair Display', serif; font-weight: 700;
+       Current .outline-text uses: font-family: var(--font-serif); font-weight: 900;
+       
+       I will change weight to 700 and ensure it looks visually similar in character.
+    */
+    font-weight: 700;
+    color: transparent; /* Keep outline style for background parallax */
+    -webkit-text-stroke: 2px rgba(26, 26, 26, 0.15); /* Slightly darker outline for better visibility */
+}
+
+/* Floating Subtitle */
+.travel-subtitle-wrapper {
+    position: absolute;
+    top: 200px; /* Moved up slightly */
+    left: 20px;
+    z-index: 6;
+    display: flex;
+    flex-direction: column; 
+    align-items: flex-start;
+    gap: 0;
+    transform: rotate(-5deg);
+}
+
+.paper-plane-icon {
+    font-size: 5rem;
+    color: #333;
+    animation: float 8s infinite ease-in-out;
+    margin-left: 40px;
+    opacity: 0.9;
+}
+
+.handwritten-note {
+    font-family: var(--font-hand);
+    font-size: 2.2rem;
+    color: #2c3e50; 
+    background: transparent; 
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    line-height: 1;
+}
+
+.artistic-en {
+    font-family: var(--font-serif); /* Playfair Display - same as headers */
+    font-weight: 700; /* Same bold weight as headers */
+    font-style: normal; /* Removed italic to match strictly */
+    font-size: 3.5rem;
+    color: var(--text-black);
+    letter-spacing: -0.02em; /* Same spacing as headers */
+    text-shadow: none; /* Clean look like headers */
+}
+
+/* Parallax Clouds (Relocated to avoid map pins) */
+.cloud {
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.8;
+    z-index: 4;
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.05));
+    pointer-events: none;
+}
+
+/* Cloud 1: Far top center (Ocean between Europe/Asia, high up) */
+.cloud-1 { top: 5%; left: 45%; font-size: 6rem; opacity: 0.7; }
+
+/* Cloud 2: Bottom left (Ocean near Africa/S.America gap) */
+.cloud-2 { bottom: 10%; left: 5%; font-size: 5rem; opacity: 0.6; }
+
+/* Cloud 3: Top left (Atlantic area) */
+.cloud-3 { top: 15%; left: 10%; font-size: 4rem; opacity: 0.5; }
+
+.world-map-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover; /* Ensure map fills container */
+}
+
+.map-pin {
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-origin: center bottom;
+}
+
+.map-pin:hover {
+    transform: scale(1.5) translateY(-10px);
+    z-index: 20;
+}
+
+.map-pin circle {
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.pin-label {
+    font-family: var(--font-hand);
+    font-size: 16px;
+    fill: #333;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    font-weight: bold;
+    text-shadow: 0 1px 2px white;
+}
+
+.map-pin:hover .pin-label {
+    opacity: 1;
+}
+
+/* Country Title Overlay */
+.country-title-overlay {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 50;
+    animation: fadeInDown 0.5s ease;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    backdrop-filter: blur(4px);
+}
+
+.country-icon {
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+.country-name {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 2rem;
+    color: var(--text-black);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translate(-50%, -20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Travel Photo Stack (Overlay) */
+.travel-photo-stack {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to map initially */
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.travel-photo-stack.active {
+    pointer-events: auto; /* Enable interaction when active */
+    background: rgba(255, 255, 255, 0.3); /* Slight dim for focus */
+    backdrop-filter: blur(2px);
+}
+
+.travel-card {
+    position: absolute;
+    width: 240px;
+    height: 320px;
+    background: white;
+    border: 8px solid white;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    opacity: 0;
+    transform-origin: center bottom;
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+}
+
+.travel-card img {
+    width: 100%;
+    height: 85%;
+    object-fit: cover;
+    border-radius: 4px 4px 0 0;
+}
+
+.travel-card span {
+    display: block;
+    text-align: center;
+    font-family: var(--font-hand);
+    font-size: 1.2rem;
+    padding: 8px;
+    color: #333;
+}
+
+/* Hover effect on individual cards - Zoom like About section */
+.travel-card:hover {
+    z-index: 100 !important;
+    transform: scale(1.2) rotate(0deg) !important;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+}
+
+.placeholder-text {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-hand);
+    font-size: 1.5rem;
+    color: var(--accent-blue);
+    opacity: 0.8;
+    pointer-events: none;
+    background: rgba(255,255,255,0.8);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+/* --- EXPERIENCE SECTION --- */
+.experience-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.exp-item {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.exp-year {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--text-grey);
+    min-width: 120px;
+}
+
+.exp-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.exp-role {
+    font-family: var(--font-hand);
+    font-size: 1.4rem;
+    color: #666;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+/* --- WORKS SECTION --- */
+.works-gallery {
+    column-count: 2;
+    column-gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+    .works-gallery {
+        column-count: 3;
+    }
+}
+
+.work-item {
+    break-inside: avoid;
+    margin-bottom: 2rem;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.work-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.work-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.work-item:hover .work-overlay {
+    opacity: 1;
+}
+
+.work-item:hover img {
+    transform: scale(1.05);
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 4rem 0;
+    background: #1a1a1a;
+    color: var(--bg-cream);
+    border-radius: 60px 60px 0 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 3rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { height: 400px; }
+}

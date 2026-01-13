@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Creative Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+        </div>
+        <div class="hero-content container">
+            <p class="handwritten" style="font-size: 2rem; transform: rotate(-5deg); margin-bottom: 1rem;">Hello, I am</p>
+            <h1>CREATIVE <br> <span style="color: var(--accent-blue); font-style: italic;">DEVELOPER</span></h1>
+            <p>Exploring the world through Code & Art</p>
+        </div>
+    </section>
+
+    <!-- About Me (Fanned Cards Layout) -->
+    <section class="section about" id="about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <p class="handwritten" style="color: var(--accent-pink); font-size: 1.5rem;">About Me</p>
+                <h2>Who Am I?</h2>
+                <p>我是[你的名字]，一个热衷于创造数字体验的开发�?设计师。我喜欢将逻辑代码与感性设计相结合，创造出既实用又具艺术感的作品�?/p>
+                <p>当我不写代码时，你可以在摄影展、咖啡馆或者大自然中找到我�?/p>
+            </div>
+            
+            <div class="about-visual card-stack-container">
+                <!-- Fanned Card Stack -->
+                <div class="card-stack">
+                    <div class="card card-1">
+                        <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/self/self1.jpg" alt="Me 1">
+                    </div>
+                    <div class="card card-2">
+                        <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/self/self_2.jpg" alt="Me 2">
+                    </div>
+                    <div class="card card-3">
+                        <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/self/self3.jpg" alt="Me 3">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interests (Interactive & Bold) -->
+    <section class="section container" id="interests">
+        <h2 style="text-align: center; margin-bottom: 4rem;">Interests & Passions</h2>
+        <div class="interests-grid-artistic">
+            <!-- AI Tools -->
+            <div class="interest-item" data-type="ai">
+                <div class="icon-wrapper grayscale">
+                    <div class="keyboard-animation">
+                        <div class="key"></div><div class="key"></div><div class="key"></div>
+                    </div>
+                    <span class="static-icon">🤖</span>
+                </div>
+                <h3>AI Tools</h3>
+                <p>探索未来的无限可�?/p>
+            </div>
+            
+            <!-- Travel -->
+            <div class="interest-item" data-type="travel">
+                <div class="icon-wrapper grayscale">
+                    <div class="map-animation">
+                        <div class="map-fold left"></div>
+                        <div class="map-fold right"></div>
+                    </div>
+                    <span class="static-icon">✈️</span>
+                </div>
+                <h3>Travel</h3>
+                <p>丈量世界的广�?/p>
+            </div>
+
+            <!-- Thinking -->
+            <div class="interest-item" data-type="thinking">
+                <div class="icon-wrapper grayscale">
+                    <div class="bulb-animation"></div>
+                    <span class="static-icon">💡</span>
+                </div>
+                <h3>Thinking</h3>
+                <p>在静默中寻找答案</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Passions Details -->
+    
+    <!-- AI Journey Section -->
+    <section class="section container" id="ai-journey">
+        <h2 class="section-title artistic-title">My AI Journey</h2>
+        <div class="ai-grid">
+            
+            <!-- Card 1: LLM -->
+            <div class="ai-card" data-category="llm">
+                <div class="ai-card-inner">
+                    <div class="ai-card-front">
+                        <div class="ai-icon">🧠</div>
+                        <h3>Large Language Models</h3>
+                        <p class="ai-subtitle">Thinking Partner & Knowledge Base</p>
+                    </div>
+                    <div class="ai-card-back">
+                        <div class="ai-content-scroll">
+                            <h4>My Digital Brain</h4>
+                            <p>Gemini, Doubao, Yuanbao...</p>
+                            <div class="ai-stats">
+                                <span class="stat-number">15,000+</span>
+                                <span class="stat-label">Conversations in 2024</span>
+                            </div>
+                            <p class="ai-desc">
+                                Used for deep learning, critical thinking, and rapid task execution. 
+                                It's not just a tool; it's a daily dialogue partner.
+                            </p>
+                            <!-- Grid Gallery for Logos -->
+                            <div class="gallery-grid">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/LLM/GPT.jpg" alt="ChatGPT">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/LLM/Gemini.png" alt="Gemini">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/LLM/perplexity.png" alt="Perplexity">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/LLM/deepseek.webp" alt="Deepseek">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/LLM/豆包.jpg" alt="Doubao">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: IDE Tools -->
+            <div class="ai-card" data-category="ide">
+                <div class="ai-card-inner">
+                    <div class="ai-card-front">
+                        <div class="ai-icon">�?/div>
+                        <h3>AI-Powered IDEs</h3>
+                        <p class="ai-subtitle">Coding & Creation Engine</p>
+                    </div>
+                    <div class="ai-card-back">
+                        <div class="ai-content-scroll">
+                            <h4>Built with Trae</h4>
+                            <p class="ai-desc">Efficiency meets Creativity. Leveraging intelligent coding assistants to bridge the gap between idea and implementation.</p>
+                            <ul class="ai-list">
+                                <li>📊 Econometrics Regression (Stata/Python)</li>
+                                <li>🕸�?Data Scraping Bots</li>
+                                <li>�?This Portfolio Website</li>
+                            </ul>
+                            <!-- Dual Large Gallery -->
+                            <div class="gallery-dual">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/IDE/Stata1.png" alt="Stata Analysis 1">
+                                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/IDE/Stata2.png" alt="Stata Analysis 2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Video Generation -->
+            <div class="ai-card" data-category="video">
+                <div class="ai-card-inner">
+                    <div class="ai-card-front">
+                        <div class="ai-icon">🎬</div>
+                        <h3>Generative Video</h3>
+                        <p class="ai-subtitle">ComfyUI & Liblib Workflow</p>
+                    </div>
+                    <div class="ai-card-back">
+                        <div class="ai-content-scroll">
+                            <h4>Visual Storytelling</h4>
+                            <p class="ai-desc">
+                                Creating immersive worlds using advanced workflows. From Minimax audio to Zootopia remixes.
+                                <em>Featured: Zootopia Fan Edit</em>
+                            </p>
+                            <!-- Cinematic Split Gallery (2 Items) -->
+                            <div class="gallery-cinematic">
+                                <div class="media-item">
+                                    <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/video/zootopia figure1.png" alt="Zootopia Figure">
+                                </div>
+                                <div class="media-item">
+                                    <video controls muted loop poster="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/video/zootopia figure1.png">
+                                        <source src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/AI/video/zootpoia video1 .mp4" type="video/mp4">
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Travel Map Section -->
+    <section class="section container" id="travel-map">
+        <!-- Integrated Header & Map Container -->
+        <div class="map-container parallax-container">
+            
+            <!-- Parallax Artistic Header (Integrated into Map) -->
+            <div class="travel-artistic-header parallax-item" data-speed="0.1">
+                <h2 class="outline-text">WORLD<br>EXPLORER</h2>
+            </div>
+            
+            <!-- Floating Subtitle (Paper Plane Vibe) -->
+            <div class="travel-subtitle-wrapper parallax-item" data-speed="-0.15">
+                <div class="paper-plane-icon">✈️</div>
+                <p class="handwritten-note artistic-en">World Explorer</p>
+            </div>
+
+            <!-- Decorative Parallax Clouds (Moved to avoid overlapping pins) -->
+            <div class="cloud cloud-1 parallax-item" data-speed="0.2">☁️</div>
+            <div class="cloud cloud-2 parallax-item" data-speed="0.25">☁️</div>
+            <div class="cloud cloud-3 parallax-item" data-speed="0.15">☁️</div>
+
+            <!-- Detailed Cartoon World Map SVG -->
+            <!-- Shifted viewBox to 250 to center it better (between 200 and 300) -->
+            <svg viewBox="250 0 800 500" class="world-map-svg" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <!-- Gradient for Water -->
+                    <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#e6f7ff;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#b3e0ff;stop-opacity:1" />
+                    </linearGradient>
+                    <!-- Gradient for Land -->
+                    <linearGradient id="landGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#fff5e6;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ffe0b2;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- Ocean Background -->
+                <rect x="0" y="0" width="1200" height="600" fill="url(#oceanGradient)" />
+                
+                <!-- Decorative Waves -->
+                <g stroke="#8ccbf9" stroke-width="2" fill="none" opacity="0.6">
+                    <path d="M250,100 Q260,90 270,100 T290,100" />
+                    <path d="M300,400 Q310,390 320,400 T340,400" />
+                    <path d="M800,100 Q810,90 820,100 T840,100" />
+                    <path d="M700,450 Q710,440 720,450 T740,450" />
+                    <path d="M500,50 Q510,40 520,50 T540,50" />
+                </g>
+
+                <!-- LANDMASSES (Cartoon Style) -->
+                
+                <!-- Africa -->
+                <path d="M420,250 
+                         C400,250 380,280 380,320 
+                         C380,380 440,450 460,480 
+                         C480,450 540,400 550,350 
+                         C560,320 540,280 500,280 
+                         L480,250 Z" 
+                      fill="#ffdca2" stroke="#eebb77" stroke-width="3"/>
+
+                <!-- Europe -->
+                <path d="M400,250 
+                         L380,200 
+                         C380,150 420,100 480,80 
+                         C520,80 550,120 550,150 
+                         L500,250 
+                         L420,250 Z" 
+                      fill="#c1e1c1" stroke="#8cb88c" stroke-width="3"/>
+
+                <!-- Asia -->
+                <path d="M500,250 
+                         L550,150 
+                         C600,100 750,80 850,120 
+                         C900,150 950,200 920,280 
+                         C900,320 850,300 820,350 
+                         C800,380 750,380 700,350 
+                         C650,320 600,300 550,280 
+                         L500,250 Z" 
+                      fill="#d4f1f4" stroke="#a0d2d6" stroke-width="3"/>
+
+                <!-- India Subcontinent (Triangle) -->
+                <path d="M650,280 L700,350 L750,280 Z" fill="#d4f1f4" stroke="#a0d2d6" stroke-width="3" stroke-linejoin="round"/>
+
+                <!-- Oceania/Australia -->
+                <path d="M780,400 
+                         C750,420 750,480 800,480 
+                         C850,480 900,450 880,400 
+                         C850,380 800,380 780,400 Z" 
+                      fill="#ffb7b2" stroke="#e08e89" stroke-width="3"/>
+
+                <!-- LAKES & WATER BODIES -->
+                <!-- Mediterranean Sea (Roughly) -->
+                <path d="M480,250 Q500,260 520,250" fill="none" stroke="#b3e0ff" stroke-width="2" />
+                
+                <!-- Caspian Sea / Black Sea Area -->
+                <ellipse cx="580" cy="220" rx="15" ry="10" fill="#b3e0ff" />
+
+                <!-- Lake Victoria (Africa) -->
+                <circle cx="500" cy="350" r="8" fill="#b3e0ff" />
+
+
+                <!-- CARTOON ELEMENTS (Mountains, Trees, Icons) -->
+                
+                <!-- Alps (Europe) -->
+                <g transform="translate(460, 200)">
+                    <polygon points="0,20 10,0 20,20" fill="#a0a0a0" stroke="#555" stroke-width="1"/>
+                    <polygon points="5,5 10,0 15,5" fill="white"/> <!-- Snow -->
+                    <polygon points="15,25 25,5 35,25" fill="#a0a0a0" stroke="#555" stroke-width="1"/>
+                    <polygon points="20,10 25,5 30,10" fill="white"/>
+                </g>
+
+                <!-- Pyramids (Egypt) -->
+                <g transform="translate(510, 280)">
+                    <polygon points="0,20 10,0 20,20" fill="#f4c542" stroke="#d68910" stroke-width="1"/>
+                    <polygon points="15,20 25,5 35,20" fill="#f1c40f" stroke="#d68910" stroke-width="1"/>
+                </g>
+
+                <!-- Himalayas (Asia) -->
+                <g transform="translate(680, 240)">
+                    <polygon points="0,30 15,0 30,30" fill="#a0a0a0" stroke="#555" stroke-width="1"/>
+                    <polygon points="7,10 15,0 23,10" fill="white"/>
+                    <polygon points="20,35 35,5 50,35" fill="#a0a0a0" stroke="#555" stroke-width="1"/>
+                    <polygon points="27,15 35,5 43,15" fill="white"/>
+                </g>
+
+                <!-- Mt Fuji (Japan) -->
+                <g transform="translate(880, 200)">
+                    <path d="M0,20 Q10,0 20,20 Z" fill="#95a5a6" stroke="#555" stroke-width="1"/>
+                    <path d="M5,10 Q10,2 15,10" fill="white" />
+                </g>
+
+                <!-- Forests (Scandinavia/Russia) -->
+                <g transform="translate(500, 120)" fill="#4caf50" stroke="#2e7d32" stroke-width="1">
+                    <circle cx="0" cy="0" r="8" />
+                    <circle cx="15" cy="5" r="10" />
+                    <circle cx="5" cy="15" r="7" />
+                    <circle cx="30" cy="0" r="8" />
+                </g>
+
+                <!-- Jungle (SE Asia) -->
+                <g transform="translate(750, 320)" fill="#2e7d32" stroke="#1b5e20" stroke-width="1">
+                    <path d="M0,10 Q5,0 10,10" />
+                    <path d="M8,15 Q13,5 18,15" />
+                    <path d="M15,8 Q20,-2 25,8" />
+                </g>
+
+                <!-- FUN EMOJI ICONS (Animals, Food, Culture) -->
+                <!-- Using SVG Text for Emojis is efficient and cartoonish -->
+                
+                <!-- Animals -->
+                <text x="650" y="200" font-size="20">🐼</text> <!-- Panda (China) -->
+                <text x="820" y="450" font-size="20">🦘</text> <!-- Kangaroo (Australia) -->
+                <text x="500" y="400" font-size="20">🐘</text> <!-- Elephant (Africa) -->
+                <text x="560" y="320" font-size="20">🐫</text> <!-- Camel (Middle East) -->
+                <text x="500" y="140" font-size="16">🦌</text> <!-- Deer (Nordic) -->
+                
+                <!-- Food & Culture -->
+                <text x="470" y="250" font-size="16">🍕</text> <!-- Pizza (Italy) -->
+                <text x="450" y="180" font-size="16">🍺</text> <!-- Beer (Germany/Central EU) -->
+                <text x="910" y="230" font-size="16">🍣</text> <!-- Sushi (Japan) -->
+                <text x="760" y="300" font-size="16">🍛</text> <!-- Curry/Spice (India/SE Asia) -->
+
+                <!-- Country Markers (Red Pins) - Adjusted Coordinates -->
+                <!-- Japan -->
+                <g class="map-pin" data-country="Japan" transform="translate(900, 220)">
+                    <circle cx="0" cy="0" r="10" fill="#ff4757" />
+                    <path d="M0,0 L0,25" stroke="#ff4757" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="4" fill="white" />
+                    <text y="-20" text-anchor="middle" class="pin-label">Japan</text>
+                </g>
+                <!-- Italy -->
+                <g class="map-pin" data-country="Italy" transform="translate(490, 235)">
+                    <circle cx="0" cy="0" r="10" fill="#ff4757" />
+                    <path d="M0,0 L0,25" stroke="#ff4757" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="4" fill="white" />
+                    <text y="-20" text-anchor="middle" class="pin-label">Italy</text>
+                </g>
+                <!-- Greece -->
+                <g class="map-pin" data-country="Greece" transform="translate(520, 245)">
+                    <circle cx="0" cy="0" r="10" fill="#ff4757" />
+                    <path d="M0,0 L0,25" stroke="#ff4757" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="4" fill="white" />
+                    <text y="-20" text-anchor="middle" class="pin-label">Greece</text>
+                </g>
+                <!-- Egypt -->
+                <g class="map-pin" data-country="Egypt" transform="translate(530, 290)">
+                    <circle cx="0" cy="0" r="10" fill="#ff4757" />
+                    <path d="M0,0 L0,25" stroke="#ff4757" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="4" fill="white" />
+                    <text y="-20" text-anchor="middle" class="pin-label">Egypt</text>
+                </g>
+                 <!-- Switzerland -->
+                 <g class="map-pin" data-country="Switzerland" transform="translate(475, 220)">
+                    <circle cx="0" cy="0" r="10" fill="#ff4757" />
+                    <path d="M0,0 L0,25" stroke="#ff4757" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="4" fill="white" />
+                    <text y="-20" text-anchor="middle" class="pin-label">Switzerland</text>
+                </g>
+                 <!-- Sweden -->
+                 <g class="map-pin" data-country="Sweden" transform="translate(490, 150)">
+                    <circle cx="0" cy="0" r="10" fill="#ff4757" />
+                    <path d="M0,0 L0,25" stroke="#ff4757" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="4" fill="white" />
+                    <text y="-20" text-anchor="middle" class="pin-label">Sweden</text>
+                </g>
+                 <!-- Finland -->
+                 <g class="map-pin" data-country="Finland" transform="translate(520, 145)">
+                    <circle cx="0" cy="0" r="10" fill="#ff4757" />
+                    <path d="M0,0 L0,25" stroke="#ff4757" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="4" fill="white" />
+                    <text y="-20" text-anchor="middle" class="pin-label">Finland</text>
+                </g>
+                 <!-- Turkey -->
+                 <g class="map-pin" data-country="Turkey" transform="translate(560, 250)">
+                    <circle cx="0" cy="0" r="10" fill="#ff4757" />
+                    <path d="M0,0 L0,25" stroke="#ff4757" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="4" fill="white" />
+                    <text y="-20" text-anchor="middle" class="pin-label">Turkey</text>
+                </g>
+                 <!-- Indonesia -->
+                 <g class="map-pin" data-country="Indonesia" transform="translate(820, 420)">
+                    <circle cx="0" cy="0" r="10" fill="#ff4757" />
+                    <path d="M0,0 L0,25" stroke="#ff4757" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="4" fill="white" />
+                    <text y="-20" text-anchor="middle" class="pin-label">Indonesia</text>
+                </g>
+                 <!-- Singapore -->
+                 <g class="map-pin" data-country="Singapore" transform="translate(780, 400)">
+                    <circle cx="0" cy="0" r="10" fill="#ff4757" />
+                    <path d="M0,0 L0,25" stroke="#ff4757" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="4" fill="white" />
+                    <text y="-20" text-anchor="middle" class="pin-label">Singapore</text>
+                </g>
+                 <!-- Cambodia -->
+                 <g class="map-pin" data-country="Cambodia" transform="translate(760, 350)">
+                    <circle cx="0" cy="0" r="10" fill="#ff4757" />
+                    <path d="M0,0 L0,25" stroke="#ff4757" stroke-width="3"/>
+                    <circle cx="0" cy="0" r="4" fill="white" />
+                    <text y="-20" text-anchor="middle" class="pin-label">Cambodia</text>
+                </g>
+            </svg>
+
+            <!-- Dynamic Photo Stack Container -->
+            <div id="travel-photo-display" class="travel-photo-stack">
+                <div class="placeholder-text">Hover over a pin to see my memories</div>
+                <!-- Photos will be injected here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Unique Experience (Interactive City) -->
+    <section class="section container" id="unique-experience">
+        <h2 style="text-align: center; margin-bottom: 3rem;">My Unique Journey</h2>
+        <div class="city-map-container">
+            <!-- City Map Background -->
+            <div class="city-map">
+                <!-- SVG City Illustration -->
+                <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" class="city-svg">
+                    <!-- Ground -->
+                    <path d="M0,350 Q400,380 800,350 L800,400 L0,400 Z" fill="#e0e0e0" />
+                    
+                    <!-- Go Dojo (Building 1) -->
+                    <g class="city-building" data-tooltip="Go Dojo: Age 8 - Recruited to Provincial Team. Kicked out for pranking the master (oops!).">
+                        <rect x="100" y="250" width="80" height="100" fill="#a2d2ff" />
+                        <polygon points="90,250 140,200 190,250" fill="#8cbde8" />
+                        <rect x="120" y="300" width="40" height="50" fill="#fff" opacity="0.5"/>
+                        <text x="140" y="280" text-anchor="middle" font-size="20">围棋</text>
+                    </g>
+
+                    <!-- Library/Study (Building 2) -->
+                    <g class="city-building" data-tooltip="The Library: Discovered coding books at 15. The rest is history.">
+                        <rect x="300" y="200" width="120" height="150" fill="#ffc8dd" />
+                        <rect x="310" y="210" width="20" height="20" fill="white"/>
+                        <rect x="340" y="210" width="20" height="20" fill="white"/>
+                        <rect x="370" y="210" width="20" height="20" fill="white"/>
+                        <text x="360" y="190" text-anchor="middle" font-size="30">📚</text>
+                    </g>
+
+                    <!-- Travel Hub (Building 3) -->
+                    <g class="city-building" data-tooltip="Solo Backpacking: Visited 10 countries in 2024. Got lost in Tokyo, found myself in Kyoto.">
+                        <rect x="550" y="220" width="100" height="130" fill="#b9fbc0" />
+                        <circle cx="600" cy="220" r="40" fill="#98e6a0" />
+                        <text x="600" y="285" text-anchor="middle" font-size="24">✈️</text>
+                    </g>
+                    
+                    <!-- Road -->
+                    <path d="M140,350 C200,380 600,380 600,350" stroke="#fff" stroke-width="4" stroke-dasharray="10,5" fill="none"/>
+                </svg>
+                
+                <!-- Tooltip Element -->
+                <div class="city-tooltip" id="cityTooltip"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section container" id="experience">
+        <h2 style="margin-bottom: 3rem;">Journey</h2>
+        <div class="experience-list">
+            <div class="exp-item">
+                <div class="exp-year">2023 - Present</div>
+                <div class="exp-content">
+                    <h3>某某科技公司</h3>
+                    <span class="exp-role">前端开发实习生</span>
+                    <p>负责公司官网的重构与维护，参与了多个营销活动页面的开发，使用 Vue.js �?GSAP 实现了复杂的动画效果�?/p>
+                </div>
+            </div>
+            <div class="exp-item">
+                <div class="exp-year">2022</div>
+                <div class="exp-content">
+                    <h3>校园极客社团</h3>
+                    <span class="exp-role">技术部部长</span>
+                    <p>组织了多次校园黑客马拉松，带领团队完成了社团主页的开发，并定期举办技术分享会�?/p>
+                </div>
+            </div>
+             <div class="exp-item">
+                <div class="exp-year">2021</div>
+                <div class="exp-content">
+                    <h3>个人项目启动</h3>
+                    <span class="exp-role">独立开发�?/span>
+                    <p>开始探�?Web 开发，发布了第一个个人博客，记录学习笔记与生活感悟�?/p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works / Gallery -->
+    <section class="section container" id="works">
+        <h2 style="text-align: center; margin-bottom: 3rem;">Selected Works</h2>
+        <div class="works-gallery">
+            <!-- Using placeholders or other photos provided -->
+            <div class="work-item">
+                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/self/self_2.jpg" alt="Work 1">
+                <div class="work-overlay">
+                    <h3>Project Alpha</h3>
+                    <p>Web Design</p>
+                </div>
+            </div>
+            <div class="work-item">
+                <img src="https://my-web-photo.oss-cn-hongkong.aliyuncs.com/self/self3.jpg" alt="Work 2">
+                <div class="work-overlay">
+                    <h3>Photography Collection</h3>
+                    <p>Art Direction</p>
+                </div>
+            </div>
+            <!-- Duplicating for layout demo since we only have 3 photos -->
+            <div class="work-item">
+                <div style="height: 300px; background: var(--accent-blue); display: flex; align-items: center; justify-content: center;">
+                    <h3>Article: Tech & Art</h3>
+                </div>
+            </div>
+             <div class="work-item">
+                <div style="height: 400px; background: var(--accent-mint); display: flex; align-items: center; justify-content: center;">
+                    <h3>Minimalist UI Kit</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 class="handwritten" style="font-size: 3rem; margin-bottom: 2rem;">Let's Connect</h2>
+            <p>email@example.com</p>
+            <p style="margin-top: 2rem; opacity: 0.5; font-size: 0.9rem;">&copy; 2026 Designed & Built with 💖</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
